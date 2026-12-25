@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Daily AI Read — ActView</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --surface:#ffffff; --surface2:#eef1f6; --ink:#101828; --muted:#5b6b82; --line:#dde3ec;
+    --accent:#1d4ed8; --accent2:#0f766e; --accent-soft:#e0eaff; --warn:#b45309; --warn-bg:#fef3c7;
+    --good:#047857; --chart-baseline:#94a3b8;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b101b; --surface:#131a2a; --surface2:#1a2438; --ink:#eef2f7; --muted:#9aa8bd; --line:#26324a;
+      --accent:#6ea8ff; --accent2:#2dd4bf; --accent-soft:#1e2f52; --warn:#fbbf24; --warn-bg:#2a2110;
+      --good:#34d399; --chart-baseline:#64748b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; background:var(--bg); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.6; padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  button{ min-height:44px; }
+  a{ color:var(--accent); }
+  .wrap{ max-width:880px; margin:0 auto; padding:20px 18px 56px; }
+  /* meta */
+  .meta{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-top:6px;}
+  .meta .dot{ width:4px;height:4px;border-radius:50%;background:var(--muted); }
+  .tag{ background:var(--accent); color:#fff; padding:4px 10px; border-radius:999px; letter-spacing:.06em; }
+  @media (prefers-color-scheme: dark){ .tag{ color:#0b101b; background:var(--accent);} }
+  h1{ font-family: Georgia, "Times New Roman", serif; font-weight:700; font-size:clamp(34px, 7vw, 54px); line-height:1.05; letter-spacing:-.01em; margin:16px 0 12px; }
+  h1 em{ font-style:italic; color:var(--accent); }
+  .subtitle{ font-size:18px; line-height:1.5; color:var(--muted); margin:0 0 8px; max-width:680px; }
+  .byline{ font-size:14px; color:var(--muted); margin:14px 0 0; }
+  .byline strong{ color:var(--ink); }
+  /* TLDR */
+  .tldr{ margin:26px 0; background:var(--ink); color:var(--bg); border-radius:var(--radius); padding:22px 22px 20px; }
+  @media (prefers-color-scheme: dark){ .tldr{ background:#e8edf5; color:#0b101b; } }
+  .tldr-label{ font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; opacity:.7; margin-bottom:8px; display:flex; justify-content:space-between;}
+  .tldr p{ margin:0; font-size:17.5px; line-height:1.55; font-weight:500;}
+  .tldr p + p{ margin-top:10px; font-size:15px; font-weight:400; opacity:.85;}
+  /* sections */
+  section{ margin:38px 0; }
+  h2{ font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; font-weight:800;}
+  h2 + .h2title{ font-family:Georgia, serif; font-size:26px; line-height:1.2; margin:0 0 14px; font-weight:700;}
+  p{ margin:0 0 12px; }
+  .lead{ font-size:16.5px; }
+  /* diagram toggle */
+  .toggle{ display:flex; background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:4px; gap:4px; margin:16px 0; }
+  .toggle button{ flex:1; border:0; background:transparent; color:var(--muted); font-weight:700; font-size:14px; border-radius:999px; cursor:pointer; padding:10px 8px; }
+  .toggle button[aria-selected="true"]{ background:var(--surface); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12); }
+  .diagram-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+  .diagram-card svg{ width:100%; height:auto; display:block; }
+  .diagram-caption{ font-size:14px; color:var(--muted); margin-top:12px; }
+  .diagram-caption strong{ color:var(--ink); }
+  .hidden{ display:none; }
+  /* key points */
+  .points{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  .points li{ display:flex; gap:16px; padding:16px 0; border-top:1px solid var(--line); }
+  .points li:first-child{ border-top:none; padding-top:4px; }
+  .num{ flex:0 0 36px; width:36px; height:36px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; margin-top:2px;}
+  .points h3{ margin:0 0 4px; font-size:16.5px; }
+  .points p{ margin:0; color:var(--muted); font-size:15px; }
+  /* steps */
+  .steps{ display:grid; grid-template-columns:1fr; gap:12px; }
+  @media(min-width:640px){ .steps{ grid-template-columns:1fr 1fr; } }
+  .step{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .step .k{ font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent2); }
+  .step h3{ margin:6px 0 6px; font-size:16px; }
+  .step p{ margin:0; font-size:14.5px; color:var(--muted); }
+  /* chart */
+  .chart-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .chart-card svg{ width:100%; height:auto; display:block; }
+  .legend{ display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--muted); margin-top:12px; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .swatch{ width:12px;height:12px;border-radius:3px; display:inline-block; }
+  .stats-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+  @media(max-width:520px){ .stats-row{ grid-template-columns:1fr; } }
+  .stat{ background:var(--surface2); border-radius:12px; padding:14px; text-align:center; }
+  .stat b{ display:block; font-family:Georgia,serif; font-size:28px; line-height:1; }
+  .stat span{ font-size:12.5px; color:var(--muted); display:block; margin-top:6px; line-height:1.35;}
+  /* callout */
+  .callout{ background:var(--warn-bg); border-radius:14px; padding:18px; }
+  .callout h3{ margin:0 0 6px; font-size:16px; }
+  .callout p{ margin:0; font-size:15px; }
+  /* why */
+  .why-list{ margin:0; padding-left:20px; }
+  .why-list li{ margin-bottom:10px; font-size:15.5px; }
+  .why-list li::marker{ color:var(--accent); }
+  footer{ margin-top:44px; border-top:1px solid var(--line); padding-top:18px; font-size:14px; color:var(--muted); }
+  footer a{ font-weight:600; word-break:break-all; }
+  .source-box{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:12px; }
+  .source-box p{ margin:0 0 6px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="meta">
+    <span class="tag">Daily AI Read</span>
+    <span>Friday · Dec 25, 2026</span><span class="dot"></span>
+    <span>Knowledge Graphs</span><span class="dot"></span>
+    <span>~4 min read</span>
+  </div>
+
+  <h1>The model was answering from a <em>preview</em> — not the data.</h1>
+  <p class="subtitle">ActView names a quiet bug in knowledge-graph agents — the observation-execution gap — and fixes it by letting the model browse, but never letting it compute on what it happened to see.</p>
+  <p class="byline"><strong>ActView: Policy-Controlled Evidence Exposure for Knowledge Graph Agents</strong> · Yifeng Chen · arXiv:2612.33402v1 · Submitted Dec 20, 2026</p>
+
+  <div class="tldr">
+    <div class="tldr-label"><span>60-second version</span><span>TL;DR</span></div>
+    <p>When a graph query returns more entities than fit in a prompt, most agents show the model a truncated subset and throw the rest away. The model then reasons — and calculates — as if that subset were everything. ActView splits the job in two: the model progressively explores a structured view to decide what to do, while the backend always runs that operation on the <em>complete</em> result.</p>
+    <p>Result: 87.5 on CWQ and 90.0 on KQA Pro (up +13.1 and +17.5 points), with fewer tokens overall.</p>
+  </div>
+
+  <section aria-labelledby="gap-h">
+    <h2 id="gap-h">The core idea</h2>
+    <p class="h2title">One gap, two very different outcomes</p>
+    <p class="lead">Tap between the two designs. Same question, same graph — the difference is what the backend executes on.</p>
+
+    <div class="toggle" role="tablist" aria-label="Compare approaches">
+      <button role="tab" id="tab-old" aria-selected="true" aria-controls="panel-old">Fixed view — today</button>
+      <button role="tab" id="tab-new" aria-selected="false" aria-controls="panel-new">ActView</button>
+    </div>
+
+    <div class="diagram-card" id="panel-old" role="tabpanel" aria-labelledby="tab-old">
+      <svg viewBox="0 0 680 260" role="img" aria-label="Diagram: fixed view system retrieves many results, shows only a truncated preview to the model, discards the rest, and the model computes on the preview">
+        <rect x="10" y="70" width="150" height="120" rx="12" fill="var(--surface2)" stroke="var(--line)"/>
+        <text x="85" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Knowledge Graph</text>
+        <text x="85" y="120" text-anchor="middle" font-size="12" fill="var(--muted)">Backend result</text>
+        <text x="85" y="140" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">1,240 entities</text>
+        <text x="85" y="162" text-anchor="middle" font-size="11" fill="var(--muted)">complete set</text>
+
+        <path d="M160 130 L 238 130" stroke="var(--muted)" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="245" y="70" width="170" height="120" rx="12" fill="var(--warn-bg)" stroke="var(--warn)"/>
+        <text x="330" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Prompt preview</text>
+        <text x="330" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">only first ~30 shown</text>
+        <text x="330" y="146" text-anchor="middle" font-size="12" fill="var(--warn)" font-weight="700">rest discarded ✕</text>
+        <text x="330" y="168" text-anchor="middle" font-size="11" fill="var(--muted)">model thinks this is all</text>
+
+        <path d="M415 130 L 493 130" stroke="var(--muted)" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="500" y="70" width="170" height="120" rx="12" fill="var(--surface2)" stroke="var(--line)"/>
+        <text x="585" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Answer</text>
+        <text x="585" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">count / filter / join</text>
+        <text x="585" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">computed on preview</text>
+        <text x="585" y="168" text-anchor="middle" font-size="11" fill="var(--muted)">silently wrong</text>
+        <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--muted)"/></marker></defs>
+      </svg>
+      <p class="diagram-caption"><strong>Fixed view:</strong> Retrieval succeeds, exposure fails. Evidence needed for the next step may never be shown, and any computation — a count, a filter, a ranking — runs on an incomplete set without any warning.</p>
+    </div>
+
+    <div class="diagram-card hidden" id="panel-new" role="tabpanel" aria-labelledby="tab-new">
+      <svg viewBox="0 0 680 260" role="img" aria-label="Diagram: ActView lets the model progressively explore a structured view, while the backend executes the chosen operation on the complete intermediate result">
+        <rect x="10" y="70" width="150" height="120" rx="12" fill="var(--surface2)" stroke="var(--line)"/>
+        <text x="85" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Knowledge Graph</text>
+        <text x="85" y="120" text-anchor="middle" font-size="12" fill="var(--muted)">Backend result</text>
+        <text x="85" y="140" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">1,240 entities</text>
+        <text x="85" y="162" text-anchor="middle" font-size="11" fill="var(--good)" font-weight="700">kept complete ✓</text>
+
+        <path d="M160 105 L 238 105" stroke="var(--accent2)" stroke-width="2" marker-end="url(#arr2)"/>
+        <path d="M238 155 L 160 155" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr3)"/>
+        <rect x="245" y="55" width="170" height="150" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="330" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Structured view</text>
+        <text x="330" y="105" text-anchor="middle" font-size="12" fill="var(--muted)">model explores</text>
+        <text x="330" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">progressively, by relation</text>
+        <text x="330" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">decides the operation</text>
+        <text x="330" y="172" text-anchor="middle" font-size="11" fill="var(--muted)">browsing ≠ computing</text>
+
+        <path d="M415 130 L 493 130" stroke="var(--accent2)" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="500" y="70" width="170" height="120" rx="12" fill="var(--surface2)" stroke="var(--accent2)"/>
+        <text x="585" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Answer</text>
+        <text x="585" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">backend executes on</text>
+        <text x="585" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--good)">all 1,240 entities</text>
+        <text x="585" y="168" text-anchor="middle" font-size="11" fill="var(--muted)">not just the preview</text>
+        <defs>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--accent2)"/></marker>
+          <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"/></marker>
+        </defs>
+      </svg>
+      <p class="diagram-caption"><strong>ActView:</strong> Exploration and execution are separated. The model uses the view only to <em>choose</em> what to do next; the backend applies that choice to the full intermediate result, every time.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="points-h">
+    <h2 id="points-h">Key points</h2>
+    <p class="h2title">What to remember from this paper</p>
+    <ol class="points">
+      <li><span class="num">1</span><div><h3>The bug has a name: observation-execution gap</h3><p>What the model <em>sees</em> (a fixed, truncated subset) diverges from what the backend <em>holds</em> (the complete result). When the model treats the preview as complete, answers go wrong — especially counts, filters, and multi-hop joins that depend on unseen rows.</p></div></li>
+      <li><span class="num">2</span><div><h3>Exploration is progressive, not one-shot</h3><p>Instead of dumping a fixed slice into the prompt, ActView gives the model a structured view of the available relations and lets it explore step by step — revealing more only as the reasoning needs it. That keeps prompts small without hiding the path to the evidence.</p></div></li>
+      <li><span class="num">3</span><div><h3>Execution never uses the preview</h3><p>This is the invariant that matters: selected operations are always applied to complete intermediate results on the backend. The view controls <em>exposure</em> (policy-controlled, in the title), never the data the computation actually touches.</p></div></li>
+      <li><span class="num">4</span><div><h3>Training data is generated — and verified</h3><p>The authors transform existing benchmark programs into training interactions that include the required exploration steps, then verify each interaction actually executes correctly on the graph. Across all four benchmarks, 99.8% of source programs convert into valid training interactions.</p></div></li>
+      <li><span class="num">5</span><div><h3>Bigger results help it, not hurt it</h3><p>ActView's advantage grows as backend results get larger — exactly the regime where fixed previews lose the most — while total token usage goes <em>down</em>, not up.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="results-h">
+    <h2 id="results-h">Results</h2>
+    <p class="h2title">Exact-match scores, 1,000 questions each</p>
+    <div class="chart-card">
+      <svg viewBox="0 0 680 228" role="img" aria-label="Bar chart of exact-match scores: CWQ ActView 87.5 versus baseline 74.4, WebQSP 92.2, GrailQA 91.3, KQA Pro ActView 90.0 versus baseline 72.5">
+        <!-- CWQ -->
+        <text x="0" y="22" font-size="13" font-weight="700" fill="var(--ink)">CWQ</text>
+        <rect x="90" y="8" width="437" height="18" rx="4" fill="var(--accent)"/><text x="535" y="22" font-size="13" font-weight="700" fill="var(--ink)">87.5</text>
+        <rect x="90" y="30" width="372" height="12" rx="4" fill="var(--chart-baseline)"/><text x="470" y="41" font-size="11" fill="var(--muted)">74.4 baseline</text>
+        <!-- WebQSP -->
+        <text x="0" y="78" font-size="13" font-weight="700" fill="var(--ink)">WebQSP</text>
+        <rect x="90" y="64" width="461" height="18" rx="4" fill="var(--accent)"/><text x="559" y="78" font-size="13" font-weight="700" fill="var(--ink)">92.2</text>
+        <!-- GrailQA -->
+        <text x="0" y="122" font-size="13" font-weight="700" fill="var(--ink)">GrailQA</text>
+        <rect x="90" y="108" width="456" height="18" rx="4" fill="var(--accent)"/><text x="554" y="122" font-size="13" font-weight="700" fill="var(--ink)">91.3</text>
+        <!-- KQA Pro -->
+        <text x="0" y="178" font-size="13" font-weight="700" fill="var(--ink)">KQA Pro</text>
+        <rect x="90" y="164" width="450" height="18" rx="4" fill="var(--accent)"/><text x="548" y="178" font-size="13" font-weight="700" fill="var(--ink)">90.0</text>
+        <rect x="90" y="186" width="362" height="12" rx="4" fill="var(--chart-baseline)"/><text x="460" y="197" font-size="11" fill="var(--muted)">72.5 baseline</text>
+        <text x="0" y="222" font-size="11" fill="var(--muted)">Scale 0–100 · Baselines shown only where the paper reports the gain (CWQ, KQA Pro)</text>
+      </svg>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--accent)"></i> ActView</span>
+        <span><i class="swatch" style="background:var(--chart-baseline)"></i> Matched fixed-view baseline</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><b>+13.1</b><span>points on CWQ<br>87.5 vs 74.4</span></div>
+        <div class="stat"><b>+17.5</b><span>points on KQA Pro<br>90.0 vs 72.5</span></div>
+        <div class="stat"><b>99.8%</b><span>of benchmark programs converted to valid training interactions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p class="h2title">Four steps, in order</p>
+    <div class="steps">
+      <div class="step"><div class="k">Step 1 · Retrieve</div><h3>Backend fetches the full result</h3><p>The graph returns everything relevant — even if that's far more than could ever fit in a prompt. Nothing is discarded at this stage.</p></div>
+      <div class="step"><div class="k">Step 2 · Explore</div><h3>Model browses a structured view</h3><p>The model sees relations organised for navigation, and progressively opens the parts it needs to plan the next reasoning step.</p></div>
+      <div class="step"><div class="k">Step 3 · Select</div><h3>Model picks an operation</h3><p>Filter, join, count, follow a relation — the model's job is the decision, informed by what it explored, not by a truncated data dump.</p></div>
+      <div class="step"><div class="k">Step 4 · Execute</div><h3>Backend runs it on the complete set</h3><p>The operation is applied to the full intermediate result held by the backend. Repeat steps 2–4 until the question is answered.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="callout">
+      <h3>A concrete way it goes wrong without ActView</h3>
+      <p>Ask “how many films did X direct?” — the graph returns 80 films, the prompt shows 25. A fixed-view agent answers “25.” Nothing crashed, nothing warned; the preview was simply mistaken for the population. ActView's count runs on all 80, because counting was never the model's job to do from memory of a preview.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why it matters for you</h2>
+    <p class="h2title">A reusable pattern, beyond this one paper</p>
+    <ul class="why-list">
+      <li><strong>For any graph / tool agent you build:</strong> separate “what the model browses” from “what the system computes on.” If a tool returns a paginated or previewed result, never let downstream reasoning assume the preview is complete.</li>
+      <li><strong>For MCP-style tool design:</strong> this is an argument for tools that expose navigable structure (relations, counts, schemas) plus server-side operations — rather than tools that just return a big blob and truncate it.</li>
+      <li><strong>For agent memory:</strong> the same gap appears when a memory system shows the model a summary but executes retrieval, filtering, or forgetting on the full store. The fix is the same shape: browse the view, execute on the whole.</li>
+      <li><strong>Efficiency note:</strong> better accuracy with <em>fewer</em> tokens is the rare free lunch — it comes from not stuffing prompts with data the model only needed to navigate, not to read in full.</li>
+    </ul>
+    <p style="color:var(--muted); font-size:14px;">Caveat: these are fixed 1,000-question benchmark evaluations reported in a single-author preprint (v1, not yet peer-reviewed). The pattern is sound and the gains are large, but treat the exact numbers as the paper's, pending replication.</p>
+  </section>
+
+  <footer>
+    <p><strong style="color:var(--ink)">Source</strong></p>
+    <div class="source-box">
+      <p><strong>ActView: Policy-Controlled Evidence Exposure for Knowledge Graph Agents</strong></p>
+      <p>Yifeng Chen — arXiv:2612.33402v1 [cs.AI], submitted 20 Dec 2026. All scores, the 99.8% conversion figure, and the token-use claim are from the paper's abstract.</p>
+      <p><a href="https://arxiv.org/abs/2612.33402v1" target="_blank" rel="noopener">arxiv.org/abs/2612.33402v1 →</a></p>
+    </div>
+    <p style="margin-top:16px;">Daily AI Read · Friday, December 25, 2026 — companion page to today's audio summary.</p>
+  </footer>
+
+</div>
+<script>
+  (function(){
+    var tabOld = document.getElementById('tab-old');
+    var tabNew = document.getElementById('tab-new');
+    var panelOld = document.getElementById('panel-old');
+    var panelNew = document.getElementById('panel-new');
+    function select(which){
+      var isOld = which === 'old';
+      tabOld.setAttribute('aria-selected', isOld ? 'true' : 'false');
+      tabNew.setAttribute('aria-selected', isOld ? 'false' : 'true');
+      panelOld.classList.toggle('hidden', !isOld);
+      panelNew.classList.toggle('hidden', isOld);
+    }
+    tabOld.addEventListener('click', function(){ select('old'); });
+    tabNew.addEventListener('click', function(){ select('new'); });
+  })();
+</script>
+</body>
+</html>
