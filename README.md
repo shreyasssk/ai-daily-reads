@@ -1,6 +1,6 @@
 # AI Daily Reads
 
-**Read them here: https://shreyasssk.github.io/ai-daily-reads/** — each day's page has the audio at the top (about 1 minute) plus the visual summary: key points, diagrams, key numbers, and a detailed-but-condensed explanation.
+**Read them here: https://shreyasssk.github.io/ai-daily-reads/2026-12-25-actview/** — each day's page has the audio at the top (about 1 minute) plus the visual summary: key points, diagrams, key numbers, and a detailed-but-condensed explanation. (Site index: https://shreyasssk.github.io/ai-daily-reads/)
 
 One folder per day in this repo, named `YYYY-MM-DD-<title>`, holds that day's page file as the archive copy.
 
