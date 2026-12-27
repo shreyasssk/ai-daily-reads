@@ -8,5 +8,7 @@ One folder per day in this repo, named `YYYY-MM-DD-<title>`, holds that day's pa
 
 | Date | Read | Page | Source |
 |---|---|---|---|
+| 2026-12-27 | Agent Harness Anatomy — the loop, tools, system prompt, and context window [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-27-project-agent-harness-anatomy/) | https://ai.ozdemir.be/guides/ai-harness-anatomy |
+| 2026-12-27 | Anthropic launches Claude Opus 5.6 and Sonnet 5.6 [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-27-general-claude-opus-sonnet-5-6/) | https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 |
 | 2026-12-26 | SMASH — Structured Memory from Agent Session Hypergraphs | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-26-smash-hypergraph-memory/) | https://arxiv.org/abs/2612.38062v1 |
 | 2026-12-25 | ActView — closing the observation-execution gap for knowledge-graph agents | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-25-actview/) | https://arxiv.org/abs/2612.33402v1 |
