@@ -8,6 +8,8 @@ One folder per day in this repo, named `YYYY-MM-DD-<title>`, holds that day's pa
 
 | Date | Read | Page | Source |
 |---|---|---|---|
+| 2026-12-28 | Context Engineering — what goes into the context window, when, and compaction [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-28-project-context-engineering/) | https://www.anthropic.com/research/effective-context-engineering-for-ai-agents |
+| 2026-12-28 | Z.ai releases GLM-5.4 open weights — a 754B model anyone can download [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-28-general-glm-5-4-open-weights/) | https://ai-opensource.com/news/glm-5-4-open-weights-released/ |
 | 2026-12-27 | Agent Harness Anatomy — the loop, tools, system prompt, and context window [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-27-project-agent-harness-anatomy/) | https://ai.ozdemir.be/guides/ai-harness-anatomy |
 | 2026-12-27 | Anthropic launches Claude Opus 5.6 and Sonnet 5.6 [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-27-general-claude-opus-sonnet-5-6/) | https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 |
 | 2026-12-26 | SMASH — Structured Memory from Agent Session Hypergraphs | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-26-smash-hypergraph-memory/) | https://arxiv.org/abs/2612.38062v1 |
