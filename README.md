@@ -8,6 +8,8 @@ One folder per day in this repo, named `YYYY-MM-DD-<title>`, holds that day's pa
 
 | Date | Read | Page | Source |
 |---|---|---|---|
+| 2026-12-29 | Memory Types — working, episodic, semantic, and procedural [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-29-project-memory-types/) | https://arxiv.org/abs/2309.02427v2 |
+| 2026-12-29 | Google Gemini Helium — top intelligence with over 40% fewer output tokens [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-29-general-gemini-helium/) | https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/ |
 | 2026-12-28 | Context Engineering — what goes into the context window, when, and compaction [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-28-project-context-engineering/) | https://www.anthropic.com/research/effective-context-engineering-for-ai-agents |
 | 2026-12-28 | Z.ai releases GLM-5.4 open weights — a 754B model anyone can download [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-28-general-glm-5-4-open-weights/) | https://ai-opensource.com/news/glm-5-4-open-weights-released/ |
 | 2026-12-27 | Agent Harness Anatomy — the loop, tools, system prompt, and context window [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-27-project-agent-harness-anatomy/) | https://ai.ozdemir.be/guides/ai-harness-anatomy |
