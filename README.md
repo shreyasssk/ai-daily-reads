@@ -8,6 +8,8 @@ One folder per day in this repo, named `YYYY-MM-DD-<title>`, holds that day's pa
 
 | Date | Read | Page | Source |
 |---|---|---|---|
+| 2026-12-30 | Memory Indexing & Retrieval — IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-30-project-imprint/) | https://arxiv.org/abs/2612.30095v1 |
+| 2026-12-30 | ByteDance Seed launches SeedWorld 1.0 Preview — a Programmable World Model [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-30-general-seedworld/) | https://seed.bytedance.com/en/blog/world-model-seedworld-launch |
 | 2026-12-29 | Memory Types — working, episodic, semantic, and procedural [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-29-project-memory-types/) | https://arxiv.org/abs/2309.02427v2 |
 | 2026-12-29 | Google Gemini Helium — top intelligence with over 40% fewer output tokens [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-29-general-gemini-helium/) | https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/ |
 | 2026-12-28 | Context Engineering — what goes into the context window, when, and compaction [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-28-project-context-engineering/) | https://www.anthropic.com/research/effective-context-engineering-for-ai-agents |
