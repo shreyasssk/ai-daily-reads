@@ -8,6 +8,8 @@ One folder per day in this repo, named `YYYY-MM-DD-<title>`, holds that day's pa
 
 | Date | Read | Page | Source |
 |---|---|---|---|
+| 2026-12-31 | Graph Memory — LGMem: Lightweight Graph Memory for Long-Term Conversational Agents [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-31-project-lgmem-graph-memory/) | https://arxiv.org/abs/2612.48131v1 |
+| 2026-12-31 | Xiaomi releases Xiaomi-Robotics-2 — a generalist robot foundation model [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-31-general-xiaomi-robotics-2/) | https://robotics.xiaomi.com/ |
 | 2026-12-30 | Memory Indexing & Retrieval — IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-30-project-imprint/) | https://arxiv.org/abs/2612.30095v1 |
 | 2026-12-30 | ByteDance Seed launches SeedWorld 1.0 Preview — a Programmable World Model [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-30-general-seedworld/) | https://seed.bytedance.com/en/blog/world-model-seedworld-launch |
 | 2026-12-29 | Memory Types — working, episodic, semantic, and procedural [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-29-project-memory-types/) | https://arxiv.org/abs/2309.02427v2 |
