@@ -8,6 +8,8 @@ One folder per day in this repo, named `YYYY-MM-DD-<title>`, holds that day's pa
 
 | Date | Read | Page | Source |
 |---|---|---|---|
+| 2027-01-01 | Memory Consolidation Across Sessions — Dream Weaver Protocol: Memory Consolidation for LLM Agents with Bounded Context [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2027-01-01-project-dream-weaver-consolidation/) | https://femington.com/journals/ijaias/article/dream-weaver-protocol-memory-consolidation-for-llm-agents-with-bounded-context |
+| 2027-01-01 | Grok 5 opens in beta — 1.8 trillion parameters, ranked fourth independently [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2027-01-01-general-grok-5-beta/) | https://bitwidth.ai/articles/ai-news-jan-1-2027 |
 | 2026-12-31 | Graph Memory — LGMem: Lightweight Graph Memory for Long-Term Conversational Agents [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-31-project-lgmem-graph-memory/) | https://arxiv.org/abs/2612.48131v1 |
 | 2026-12-31 | Xiaomi releases Xiaomi-Robotics-2 — a generalist robot foundation model [general] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-31-general-xiaomi-robotics-2/) | https://robotics.xiaomi.com/ |
 | 2026-12-30 | Memory Indexing & Retrieval — IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory [project] | [Read it](https://shreyasssk.github.io/ai-daily-reads/2026-12-30-project-imprint/) | https://arxiv.org/abs/2612.30095v1 |
